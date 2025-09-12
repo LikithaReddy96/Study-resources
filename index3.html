@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopSmart</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f2f2f2;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #cart {
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    #products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product {
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .product img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .product h3 {
+      margin: 0.5rem 0;
+    }
+
+    .product p {
+      color: #555;
+      margin: 0.5rem 0;
+    }
+
+    .product button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .product button:hover {
+      background: #219150;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #ecf0f1;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ShopSmart</h1>
+    <div id="cart">🛒 Cart (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <main>
+    <section id="products">
+      <!-- Products will be rendered here -->
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 ShopSmart. All rights reserved.
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Wireless Headphones", price: 59.99, image: "https://via.placeholder.com/200?text=Headphones" },
+      { id: 2, name: "Smart Watch", price: 129.99, image: "https://via.placeholder.com/200?text=Smart+Watch" },
+      { id: 3, name: "Bluetooth Speaker", price: 39.99, image: "https://via.placeholder.com/200?text=Speaker" },
+      { id: 4, name: "Fitness Tracker", price: 49.99, image: "https://via.placeholder.com/200?text=Tracker" }
+    ];
+
+    let cartCount = 0;
+
+    function renderProducts() {
+      const container = document.getElementById("products");
+      products.forEach(product => {
+        const div = document.createElement("div");
+        div.className = "product";
+        div.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" />
+          <h3>${product.name}</h3>
+          <p>₹${product.price.toFixed(2)}</p>
+          <button onclick="addToCart()">Add to Cart</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addToCart() {
+      cartCount++;
+      document.getElementById("cart-count").textContent = cartCount;
+    }
+
+    renderProducts();
+  </script>
+
+</body>
+</html>
